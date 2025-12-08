@@ -1,8 +1,8 @@
+import sys
 memo = {}
 
-def solve():
-    filename: str = input("Filename: ")
-    content: str = get_content(filename)
+def solve(file_path):
+    content: str = get_content(file_path)
     content = content.strip()
     content = content.split("\n")
     content = [list(cnt) for cnt in content]
@@ -38,14 +38,15 @@ def solve():
                             content[row + 1][left] = '|'
                         if right < cols:
                             content[row + 1][right] = '|'
-    print(splits)
     s_col = None
     for i in range(cols):
         if content[0][i] == 'S':
             s_col = i
     for cnt in content:
         print(''.join(cnt))
-    print(1 + timeline_counter((1, s_col), content))
+
+    print(f"{splits=}")
+    print("Timelines=", 1 + timeline_counter((1, s_col), content))
 
 
 def timeline_counter(curr_coord, matrix):
@@ -76,13 +77,21 @@ def timeline_counter(curr_coord, matrix):
     return 0
 
 
-def get_content(filename: str) -> str:
-    with open(filename, "r") as src:
-        return src.read()
+def get_content(file_path: str) -> str:
+    try:
+        with open(file_path, "r") as src:
+            return src.read()
+    except FileNotFoundError:
+        raise SystemExit(f"File '{file_path}' not found.")
 
 
 if __name__ == "__main__":
-    solve()
+    args = sys.argv[1:]
+    if len(args) != 1:
+        raise SystemExit(f"Usage: {sys.argv[0]} <file_path>")
+    file_path = args[0]
+    solve(file_path)
+
 
 """
 Idea:

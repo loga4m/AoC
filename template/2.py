@@ -14,6 +14,7 @@ def get_content(file_path: str) -> str:
     except FileNotFoundError:
         raise SystemExit(f"File '{file_path}' not found.")
 
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     if len(args) != 1:
