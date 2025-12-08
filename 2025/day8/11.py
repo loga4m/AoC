@@ -119,7 +119,7 @@ if __name__ == "__main__":
 
 """
 - Idea:
-    - Making shortest connections and reconciling overlaps nighmare.
+    - Making shortest connections and reconciling overlaps nightmare.
       We utilize UnionFind to group the points into tree based on minimum distance.
       The minimum distance is found by iterating over the list of
       (distance, point1, point2) sorted by distance key.

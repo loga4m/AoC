@@ -27,3 +27,10 @@ def solve() -> None:
 
 if __name__ == "__main__":
     solve()
+
+"""
+- Idea:
+    - Just brute force simulate the behavior.
+      On each operation, normalize the number and check
+      if we got 0.
+"""

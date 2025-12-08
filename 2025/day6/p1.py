@@ -28,6 +28,7 @@ def solve():
     num_inx = 0
     for op in ops:
         nums = []
+        # Get group
         for i in range(0, group_size):
             inx = num_inx + i*group_size
             if inx < len(numbers):

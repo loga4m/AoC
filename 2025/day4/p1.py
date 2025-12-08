@@ -54,3 +54,7 @@ def get_content(filename: str) -> str:
 
 if __name__ == "__main__":
     solve()
+
+"""
+- Feels like a portion of Conway's Game of Life.
+"""

@@ -10,7 +10,7 @@ def solve():
 
     for rng in ranges:
         start, end = map(int, rng.split("-"))
-        
+
         for num in range(start, end + 1):
             num_str = str(num)
             length: int = len(num_str)
