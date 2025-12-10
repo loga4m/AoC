@@ -38,7 +38,7 @@ def solve(file_path):
     for machine in machines:
         presses += count_min_press(machine)
 
-    print(f"{int(presses)=}")
+    print(f"{presses=}")
 
 
 def count_min_press(machine: Machine) -> int:
@@ -86,8 +86,7 @@ def count_min_press(machine: Machine) -> int:
             sum_ += pulp.value(coefficients[j])
         min_presses = min(min_presses, sum_)
 
-    return min_presses
-
+    return int(min_presses)
 
 def get_content(file_path: str) -> str:
     try:
@@ -110,8 +109,23 @@ if __name__ == "__main__":
 
 """
 Idea:
-    - Since the input size is considerably small, we can use bit masking
-      for selecting combinations of operations.
-      Also, we don't use any opration more than once as it would have
-      net 0 effect.
+    - As we can see, we need to choose operations
+      and their multiplicities such that we get
+      all 0 joltage list to the targest joltage list.
+
+      Half-obviously, this is a linear system where
+      operations are vectors, and target is the result
+      of their linear combination.
+
+      To represent the operations (buttons), we convert
+      them to a vector of zeros and ones:
+        1 for indices which are in an opreation
+        0 for indices which are not in an operation
+
+      If there is a solution and some vectors are in
+      fact unnecessary, their coefficients will be 0,
+      essentially eliminating non-essentials.
+      Since there are multiple solutions, we set
+      pulp MILP (mixed-integer linear programming)
+      solver to minimize coefficients (and therefore operations).
 """
