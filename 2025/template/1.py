@@ -1,4 +1,5 @@
 import sys
+import time
 
 def solve(file_path):
     content: str = get_content(file_path)
@@ -19,4 +20,7 @@ if __name__ == "__main__":
     if len(args) != 1:
         raise SystemExit(f"Usage: {sys.argv[0]} <file_path>")
     file_path = args[0]
+    start = time.perf_counter()
     solve(file_path)
+    end = time.perf_counter()
+    print(f"Took {end - start} seconds.")
