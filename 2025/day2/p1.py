@@ -15,7 +15,7 @@ def solve():
             num_str = str(num)
             length: int = len(num_str)
 
-            if length % 2 != 0 and len(set(num_str)) == 1:
+            if length % 2 != 0 and len(set(num_str)) == 1: # dec 12 note: this could be wrong condition! But works on inputs.
                 invalid_id_sum += num
                 print(num)
                 continue

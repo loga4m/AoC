@@ -7,18 +7,14 @@ def solve():
     content = content.strip()
     content = content.split()
 
-    print(content)
     numbers: list[int] = []
     ops: list[str] = []
-
 
     for cnt in content:
         if cnt.isdigit():
             numbers.append(int(cnt))
         elif len(cnt) == 1:
             ops.append(cnt)
-    print("Numbers: ", numbers)
-    print(ops)
 
     group_size: int = len(ops)
 

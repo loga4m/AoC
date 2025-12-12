@@ -30,7 +30,7 @@ if __name__ == "__main__":
 
 """
 - Idea:
-    - As we can observer, we need to choose the first
+    - As we can observe, we need to choose the first
       digit as large as possible. We have N - 1 choices.
       Thus, we pick the max in list elements from 1 up to N - 1,
       inclusive.
