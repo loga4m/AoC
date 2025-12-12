@@ -13,7 +13,7 @@ class Point:
 
 def solve(file_path):
     target_connections: int = int(input("Enter the number of connections: "))
-    content: str = get_content(file_path)
+    content: list[str] | str = get_content(file_path)
     content = content.strip()
     content = content.split("\n")
 
@@ -25,10 +25,7 @@ def solve(file_path):
             Point(x, y, z)
         )
 
-    rows: int = len(points)
-    cols: int = rows
-
-    distances: set[tuple[float, Point, Point]] = []
+    distances: list[tuple[float, int, int]] = [] 
 
     for i in range(len(points) - 1):
         for j in range(i + 1, len(points)):
@@ -46,7 +43,7 @@ def solve(file_path):
 
     distances.sort(key=lambda x: x[0])
 
-    clusters: list[set] = []
+    clusters: list[set[int]] = []
     point_to_cluster_map: dict[int, int] = dict()
 
     connections = 0

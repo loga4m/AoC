@@ -16,7 +16,7 @@ def solve() -> None:
             if line[0] == 'L':
                 additive = -1
 
-            for i in range(clicks):
+            for _ in range(clicks):
                 current_num += additive
                 current_num %= 100
 

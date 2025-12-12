@@ -2,7 +2,7 @@ import sys
 memo = {}
 
 def solve(file_path):
-    content: str = get_content(file_path)
+    content: list[str] | list[list[str]] | str = get_content(file_path)
     content = content.strip()
     content = content.split("\n")
     content = [list(cnt) for cnt in content]

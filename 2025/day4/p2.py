@@ -1,6 +1,6 @@
 def solve():
     filename: str = input("Filename: ")
-    content: str = get_content(filename)
+    content: list[str] | list[list[str]] | str = get_content(filename)
     content = content.strip()
     content = content.split("\n")
     content = [list(cnt) for cnt in content]

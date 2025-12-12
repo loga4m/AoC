@@ -217,6 +217,6 @@ This journey was not easy. Alongside to its fun, it was definitely a test to my 
 
 If I want to describe it,
 
-"I really really every day with sacrifices climbed 1-3 positions up the mountain and made to the tip -- 10."
+"I really really every single day with sacrifices climbed 1-3 positions up the mountain and made to the goal -- 10."
 
-Exams, weekends, rest, hunger -- sacrificed for something valuable.
+Exams, weekends, rest, hunger -- hopefully for something valuable.

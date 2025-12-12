@@ -12,7 +12,7 @@ class Point:
 
 
 def solve(file_path):
-    content: str = get_content(file_path)
+    content: list[str] | str = get_content(file_path)
     content = content.strip()
     content = content.split("\n")
 
@@ -24,10 +24,7 @@ def solve(file_path):
             Point(x, y, z)
         )
 
-    rows: int = len(points)
-    cols: int = rows
-
-    distances: set[tuple[float, Point, Point]] = []
+    distances: list[tuple[float, int, int]] = []
 
     for i in range(len(points) - 1):
         for j in range(i + 1, len(points)):
@@ -47,7 +44,7 @@ def solve(file_path):
 
     clusters: list[set] = []
     point_to_cluster_map: dict[int, int] = dict()
-    stop_points: tuple[Point, Point] = [None, None]
+    stop_points: list[Point | None] = [None, None]
     current_max_size: int = 0
 
     for d_i in range(len(distances)):

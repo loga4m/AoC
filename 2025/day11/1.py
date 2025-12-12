@@ -3,7 +3,7 @@ import time
 from pprint import pp
 
 def solve(file_path):
-    content: str = get_content(file_path)
+    content: list[str] | str = get_content(file_path)
     content = content.strip()
     content = content.split("\n")
 
@@ -16,7 +16,10 @@ def solve(file_path):
     print("Number of paths: ", calculate_paths(dag, ("you", "out")))
 
 
-def calculate_paths(dag: dict[str, list[str]], pair: tuple[str]) -> int:
+def calculate_paths(
+    dag: dict[str, list[str]],
+    pair: tuple[str, str]
+) -> int:
     sub_graph: list[str] = dag[pair[0]]
 
     if pair[1] in sub_graph:
@@ -37,6 +40,7 @@ def get_content(file_path: str) -> str:
             return src.read()
     except FileNotFoundError:
         raise SystemExit(f"File '{file_path}' not found.")
+
 
 if __name__ == "__main__":
     args = sys.argv[1:]

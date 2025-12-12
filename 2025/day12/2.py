@@ -2,7 +2,7 @@ import sys
 import time
 
 def solve(file_path):
-    content: str = get_content(file_path)
+    content: list[str] | str = get_content(file_path)
     content = content.strip()
     content = content.split("\n")
     pass

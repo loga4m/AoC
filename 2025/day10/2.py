@@ -9,13 +9,13 @@ from pulp import PULP_CBC_CMD
 @dataclass
 class Machine:
     goal: list[int]
-    ideal_button: tuple[int]
-    buttons: list[tuple[int]]
-    joltages: tuple[int]
+    ideal_button: tuple[int, ...]
+    buttons: list[tuple[int, ...]]
+    joltages: tuple[int, ...]
 
 
 def solve(file_path):
-    content: str = get_content(file_path)
+    content: list[str] | str = get_content(file_path)
     content = content.strip()
     content = content.split("\n")
 
@@ -87,6 +87,7 @@ def count_min_press(machine: Machine) -> int:
         min_presses = min(min_presses, sum_)
 
     return int(min_presses)
+
 
 def get_content(file_path: str) -> str:
     try:

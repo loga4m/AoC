@@ -4,7 +4,7 @@ from pprint import pp
 
 
 def solve(file_path):
-    content: str = get_content(file_path)
+    content: list[str] | str = get_content(file_path)
     content = content.strip()
     content = content.split("\n")
 
@@ -21,7 +21,7 @@ def solve(file_path):
         data_groups[group_idx].append(content[i])
 
     presents = [to_boolean(group[1:]) for group in data_groups[:-1]]
-    placements: list[int] = []
+    placements: list[list[int]] = []
 
     for group in data_groups[-1]:
         geometry, *str_idxs = group.split()

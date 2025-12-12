@@ -7,13 +7,13 @@ from dataclasses import dataclass
 @dataclass
 class Machine:
     goal: list[int]
-    ideal_button: tuple[int]
-    buttons: list[tuple[int]]
-    joltages: tuple[int]
+    ideal_button: tuple[int, ...]
+    buttons: list[tuple[int, ...]]
+    joltages: tuple[int, ...]
 
 
 def solve(file_path):
-    content: str = get_content(file_path)
+    content: list[str] | str = get_content(file_path)
     content = content.strip()
     content = content.split("\n")
 
@@ -68,6 +68,7 @@ def get_content(file_path: str) -> str:
             return src.read()
     except FileNotFoundError:
         raise SystemExit(f"File '{file_path}' not found.")
+
 
 if __name__ == "__main__":
     args = sys.argv[1:]

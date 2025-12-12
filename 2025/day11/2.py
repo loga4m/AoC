@@ -4,10 +4,11 @@ from pprint import pp
 from graphlib import TopologicalSorter
 
 
-memo: dict[tuple[str], int] = {}
+memo: dict[tuple[str, str], int] = {}
 
-def solve(file_path):
-    content: str = get_content(file_path)
+
+def solve(file_path) -> None:
+    content: list[str] | str = get_content(file_path)
     content = content.strip()
     content = content.split("\n")
 
@@ -29,9 +30,9 @@ def solve(file_path):
 
 def count_total_paths(
     dag: dict[str, list[str]],
-    pair: tuple[str], must_see: tuple[str]
+    pair: tuple[str, str], must_see: tuple[str, str]
 ) -> int:
-    
+
     paths_to_n1: int = count_paths_between_nodes(dag, (pair[0], must_see[0]))
     paths_from_n1_to_n2: int = count_paths_between_nodes(dag, must_see)
     paths_to_end: int = count_paths_between_nodes(dag, (must_see[1], pair[1]))
@@ -50,10 +51,13 @@ def count_total_paths(
     return total2
 
 
-def count_paths_between_nodes(dag: dict[str, list[str]], pair: tuple[str]) -> int:
+def count_paths_between_nodes(
+    dag: dict[str, list[str]],
+    pair: tuple[str, str]
+) -> int:
     if pair in memo:
         return memo[pair]
-    sub_graph: list[str] = dag.get(pair[0])
+    sub_graph: list[str] = dag.get(pair[0], [])
 
     if sub_graph is None or len(sub_graph) == 0:
         return 0
@@ -83,6 +87,7 @@ def get_content(file_path: str) -> str:
             return src.read()
     except FileNotFoundError:
         raise SystemExit(f"File '{file_path}' not found.")
+
 
 if __name__ == "__main__":
     args = sys.argv[1:]

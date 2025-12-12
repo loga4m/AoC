@@ -1,6 +1,6 @@
 def solve():
     filename: str = input("Filename: ")
-    content: str = get_content(filename)
+    content: list[str] | str = get_content(filename)
     content = content.split("\n")
 
     jolt_sum: int = 0

@@ -6,7 +6,7 @@ import rectpack.packer as rpacker
 
 
 def solve(file_path):
-    content: str = get_content(file_path)
+    content: list[str] | str = get_content(file_path)
     content = content.strip()
     content = content.split("\n")
 
@@ -23,7 +23,7 @@ def solve(file_path):
         data_groups[group_idx].append(content[i])
 
     presents = [to_boolean(group[1:]) for group in data_groups[:-1]]
-    placements: list[int] = []
+    placements: list[list[int]] = []
 
     for group in data_groups[-1]:
         geometry, *str_idxs = group.split()
@@ -53,7 +53,7 @@ def calculate_rect_area(present: list[list[int]]) -> int:
     return width * height
 
 
-def get_geometry(matrix: list[list[int]]):
+def get_geometry(matrix: list[list[int]]) -> tuple[int, int]:
     return (len(matrix[0]), len(matrix)) # width, height
 
 
@@ -67,7 +67,7 @@ def can_fit(
     width, height = placement[:2]
     multiplicities: list[int] = placement[2:]
 
-    rects: list[tuple[int]] = []
+    rects: list[tuple[int, int]] = []
 
     for i in range(len(multiplicities)):
         for j in range(multiplicities[i]):
@@ -78,7 +78,7 @@ def can_fit(
 
 def can_rect_pack(
     bin: tuple[int, int],
-    rects: list[tuple[int]]
+    rects: list[tuple[int, int]]
 ) -> bool:
     packer = newPacker(rotation=True)
     packer.add_bin(*bin)
