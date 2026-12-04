@@ -63,6 +63,14 @@ fn calculate_squares(grid: &[String]) -> u32 {
                 }
             }
 
+            // Total side size to partition: (height + width).
+            //
+            // Comment on the solution:
+            //      I do know this is a very bad solution.
+            //      What could have optimized this is to
+            //      try to find the bounds to prevent
+            //      checking coordinates that are
+            //      off the grid.
             for side_size in 0..=(height + width) {
                 // Now check rotated squares
                 // Observation: given total size t, we
